@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bem-vindos à UFLA | Material dos Calouros</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;800&display=swap');
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #020617;
+            color: #f8fafc;
+            overflow-x: hidden;
+        }
+
+        .tech-bg {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+            background: radial-gradient(circle at 50% 50%, #1e293b 0%, #020617 100%);
+        }
+
+        .grid-overlay {
+            position: absolute;
+            inset: 0;
+            background-image: linear-gradient(to right, #1e293b 1px, transparent 1px),
+                              linear-gradient(to bottom, #1e293b 1px, transparent 1px);
+            background-size: 40px 40px;
+            mask-image: radial-gradient(ellipse at center, black, transparent 80%);
+            opacity: 0.3;
+        }
+
+        .glass-card {
+            background: rgba(15, 23, 42, 0.6);
+            backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        /* Garantindo que o modal comece escondido */
+        #contactModal {
+            display: none;
+        }
+
+        .animate-pulse-slow {
+            animation: pulse 4s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { opacity: 1; }
+            50% { opacity: .5; }
+        }
+    </style>
+</head>
+<body class="min-h-screen flex items-center justify-center p-4">
+
+    <div class="tech-bg">
+        <div class="grid-overlay"></div>
+    </div>
+
+    <!-- Main Content -->
+    <main class="max-w-4xl w-full z-10">
+        <div class="glass-card rounded-3xl p-8 md:p-12 shadow-2xl border border-cyan-500/20 text-center relative overflow-hidden">
+            
+            <!-- Floating Glows -->
+            <div class="absolute -top-10 -left-10 w-40 h-40 bg-cyan-500/10 rounded-full blur-3xl"></div>
+            <div class="absolute -bottom-10 -right-10 w-40 h-40 bg-blue-600/10 rounded-full blur-3xl"></div>
+
+            <!-- Icon Header -->
+            <div class="mb-8 flex justify-center">
+                <div class="bg-cyan-500/20 p-3 rounded-2xl border border-cyan-400/30 animate-pulse-slow">
+                    <i data-lucide="graduation-cap" class="w-10 h-10 text-cyan-400"></i>
+                </div>
+            </div>
+
+            <h1 class="text-4xl md:text-6xl font-extrabold mb-6 bg-clip-text text-transparent bg-gradient-to-r from-cyan-400 to-blue-500 tracking-tight">
+                BEM VINDOS AFILHADOOOS 💙!
+            </h1>
+
+            <p class="text-lg md:text-xl leading-relaxed text-slate-300 font-light mb-10 max-w-2xl mx-auto">
+                Suas veteranas <span class="text-cyan-400 font-semibold">Ana Beatriz Gramacho</span> e <span class="text-cyan-400 font-semibold">Cícera Lorrayne</span> te parabenizam pela conquista de entrar em uma <span class="text-white font-bold underline decoration-cyan-500">FEDERAAAL!!!</span>
+                <br><br>
+                E como suas madrinhas, queremos deixar a vida de vocês um pouco mais fácil com esse material carinhosamente guardado e separado. 🩵 <span class="italic">Sejam bem-vindos à UFLA ✨</span> e contem conosco para o que precisarem!! ❤️
+            </p>
+
+            <!-- Buttons -->
+            <div class="flex flex-col sm:flex-row gap-4 justify-center items-center">
+                <!-- Drive Button -->
+                <a href="https://drive.google.com/drive/folders/1d1hH34wslg4TrWBIIRo2L4GbQ8u9Yfyg?usp=drive_link" 
+                   target="_blank"
+                   class="group flex items-center gap-3 bg-gradient-to-r from-cyan-500 to-blue-600 hover:from-cyan-400 hover:to-blue-500 px-8 py-4 rounded-xl font-bold transition-all transform hover:scale-105 shadow-lg shadow-cyan-500/20 w-full sm:w-auto justify-center">
+                    <i data-lucide="folder-open" class="group-hover:scale-110 transition-transform"></i>
+                    Acessar Material (Drive)
+                </a>
+
+                <!-- Contact Trigger Button -->
+                <button onclick="toggleModal()" 
+                        class="flex items-center gap-3 bg-slate-800 hover:bg-slate-700 border border-slate-600 px-8 py-4 rounded-xl font-bold transition-all w-full sm:w-auto justify-center">
+                    <i data-lucide="message-circle" class="text-green-400"></i>
+                    Contato
+                </button>
+            </div>
+
+            <div class="mt-8 flex flex-col items-center gap-1">
+                <p class="text-slate-500 text-sm uppercase tracking-widest font-semibold">
+                    UFLA • São Sebastião do Paraíso - MG
+                </p>
+                <p class="text-slate-600 text-[10px] uppercase tracking-[0.2em] opacity-50">
+                    Developed by Ana Beatriz Gramacho
+                </p>
+            </div>
+        </div>
+    </main>
+
+    <!-- WhatsApp Modal (Hidden by default) -->
+    <div id="contactModal" class="fixed inset-0 z-50 items-center justify-center p-4 bg-black/80 backdrop-blur-md">
+        <div class="glass-card rounded-2xl p-6 w-full max-w-sm border border-cyan-500/30">
+            <div class="flex justify-between items-center mb-6">
+                <h2 class="text-xl font-bold text-cyan-400">Nossos Contatos 📲</h2>
+                <button onclick="toggleModal()" class="text-slate-400 hover:text-white transition-colors p-1">
+                    <i data-lucide="x"></i>
+                </button>
+            </div>
+
+            <div class="space-y-4">
+                <!-- Ana Beatriz Contact -->
+                <a href="https://wa.me/5573981555664" target="_blank" 
+                   class="flex items-center justify-between p-4 bg-slate-800/50 hover:bg-green-500/20 rounded-xl transition-all border border-slate-700 hover:border-green-500/50 group">
+                    <div>
+                        <p class="font-bold text-white group-hover:text-green-400 transition-colors">Ana Beatriz</p>
+                        <p class="text-sm text-slate-400">(73) 98155-5664</p>
+                    </div>
+                    <div class="bg-green-500 p-2 rounded-full text-white shadow-lg shadow-green-500/20">
+                        <i data-lucide="message-square" class="w-5 h-5"></i>
+                    </div>
+                </a>
+
+                <!-- Lorrayne Contact -->
+                <a href="https://wa.me/5516991709440" target="_blank" 
+                   class="flex items-center justify-between p-4 bg-slate-800/50 hover:bg-green-500/20 rounded-xl transition-all border border-slate-700 hover:border-green-500/50 group">
+                    <div>
+                        <p class="font-bold text-white group-hover:text-green-400 transition-colors">Lorrayne</p>
+                        <p class="text-sm text-slate-400">(16) 99170-9440</p>
+                    </div>
+                    <div class="bg-green-500 p-2 rounded-full text-white shadow-lg shadow-green-500/20">
+                        <i data-lucide="message-square" class="w-5 h-5"></i>
+                    </div>
+                </a>
+            </div>
+
+            <button onclick="toggleModal()" class="mt-6 w-full py-2 text-slate-400 text-xs font-medium hover:text-white transition-colors">
+                VOLTAR PARA O INÍCIO
+            </button>
+        </div>
+    </div>
+
+    <script>
+        // Inicializa os ícones Lucide
+        lucide.createIcons();
+
+        // Lógica de visibilidade do Modal
+        function toggleModal() {
+            const modal = document.getElementById('contactModal');
+            if (modal.style.display === 'none' || modal.style.display === '') {
+                modal.style.display = 'flex';
+                document.body.style.overflow = 'hidden'; // Evita scroll ao abrir
+            } else {
+                modal.style.display = 'none';
+                document.body.style.overflow = 'auto';
+            }
+        }
+
+        // Fechar modal ao clicar fora do card
+        window.onclick = function(event) {
+            const modal = document.getElementById('contactModal');
+            if (event.target == modal) {
+                toggleModal();
+            }
+        }
+    </script>
+</body>
+</html>
